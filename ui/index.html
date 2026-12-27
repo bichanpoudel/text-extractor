@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Text Extractor</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="row brand">
+    <img src="icon.png" width="30" height="30" alt="">
+    <div><h1>Text Extractor</h1><p>Drop images or PDFs · text is read on your GPU</p></div>
+    <span class="grow"></span>
+    <span id="device" class="chip">●&ensp;Starting…</span>
+    <button id="theme" title="Switch light / dark theme (Ctrl+T)" aria-label="Switch theme"><i>&#xE706;</i></button>
+    <button id="options" aria-haspopup="menu"><i>&#xE713;</i>Options</button>
+  </div>
+  <div class="row tools">
+    <button id="add" title="Open one or many images or PDFs (Ctrl+O)"><i>&#xE710;</i>Add files</button>
+    <button id="paste" title="Paste an image or copied files (Ctrl+V)"><i>&#xE77F;</i>Paste</button>
+    <button id="drive" title="Get PDFs or images from a Google Drive link (Ctrl+L)"><i>&#xE71B;</i>Drive link</button>
+    <button id="capture" title="Select an area of the screen and read its text (Ctrl+Shift+S)"><i>&#xE722;</i>Capture</button>
+    <span class="sep"></span>
+    <button id="script" class="select" title="Language / writing system of the text" aria-haspopup="menu"><span>Auto-detect language</span><i>&#xE70D;</i></button>
+    <button id="langs" class="select" title="Languages to recognise" aria-haspopup="menu" hidden><span></span><i>&#xE70D;</i></button>
+    <button id="manage" title="Download or delete language models"><i>&#xE774;</i>Languages</button>
+    <span class="grow"></span>
+    <button id="stop" title="Stop processing" hidden><i>&#xE71A;</i>Stop</button>
+    <button id="runall" title="Read everything not read yet, or re-read all (Ctrl+Shift+Enter)"><i>&#xE8B3;</i>Extract all</button>
+    <button id="run" class="primary" title="Read the selected images or pages again (Ctrl+Enter)"><i>&#xE768;</i>Extract</button>
+  </div>
+</header>
+<main>
+  <section id="left" class="panel">
+    <h2 id="files">FILES</h2>
+    <div id="list" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Files"></div>
+    <div class="row">
+      <button id="remove" class="grow" title="Remove selected (Del)"><i>&#xE74D;</i>Remove</button>
+      <button id="clear" class="grow" title="Remove everything and free memory"><i>&#xE894;</i>Clear all</button>
+    </div>
+  </section>
+  <div class="grip" data-side="left"></div>
+  <section id="view">
+    <div id="stage" hidden><img id="picture" alt="" draggable="false"><svg id="boxes"></svg></div>
+    <button id="empty">
+      <span class="disc"><i>&#xE91B;</i></span>
+      <b id="hint">Drop images, PDFs or folders here</b>
+      <span>or click to browse&ensp;·&ensp;Ctrl+V to paste an image or Google Drive link&ensp;·&ensp;Ctrl+Shift+S to capture the screen</span>
+      <span id="hint2"></span>
+    </button>
+    <div id="busy" role="status" hidden><span class="dot"></span><span></span></div>
+    <div id="zoombar" hidden>
+      <button id="showboxes" title="Show the text boxes (click one to copy it)">Boxes</button>
+      <span class="sep"></span>
+      <button id="zoomout" title="Zoom out (Ctrl+-)" aria-label="Zoom out"><i>&#xE71F;</i></button>
+      <button id="fit" title="Fit to window (Ctrl+0)" aria-label="Fit to window"><i>&#xE9A6;</i></button>
+      <button id="zoomin" title="Zoom in (Ctrl++)" aria-label="Zoom in"><i>&#xE8A3;</i></button>
+    </div>
+  </section>
+  <div class="grip" data-side="right"></div>
+  <section id="right" class="panel">
+    <div class="row"><h2>EXTRACTED TEXT</h2><span class="grow"></span>
+      <button class="flat" id="smaller" title="Smaller text">A−</button><button class="flat" id="larger" title="Larger text">A+</button></div>
+    <p id="info"></p>
+    <textarea id="text" spellcheck="false" aria-label="Extracted text" placeholder="The extracted text appears here.&#10;You can edit it before copying.&#10;&#10;Tip: click a box on the image to copy just that piece."></textarea>
+    <p id="count"></p>
+    <div class="row">
+      <span class="split"><button id="copy" class="primary" title="Copy the text, or only the selected part (Ctrl+Shift+C)"><i>&#xE8C8;</i><span>Copy</span></button><button id="copymore" class="primary" title="More ways to copy" aria-label="More ways to copy"><i>&#xE70D;</i></button></span>
+      <button id="save" class="grow" title="Save as .txt (Ctrl+S)"><i>&#xE74E;</i>Save</button>
+      <button id="savemore" title="Save all" aria-label="More ways to save"><i>&#xE712;</i></button>
+    </div>
+  </section>
+</main>
+<footer><span id="status"></span><span class="grow"></span><progress id="progress" hidden></progress></footer>
+<div id="overlay" hidden><div><i>&#xE710;</i><b></b><span>Images and PDFs, many files at once, or whole folders</span></div></div>
+<div id="toast" role="status"></div>
+<dialog id="dialog"></dialog>
+<dialog id="languages">
+  <h3>Languages</h3>
+  <p class="muted">Download only the languages you need. They are saved on this PC and work offline.</p>
+  <div id="packs"></div>
+  <div class="row"><span class="grow"></span><button id="langclose">Close</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
